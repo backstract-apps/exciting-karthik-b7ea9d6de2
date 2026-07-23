@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: exciting-karthik-b7ea9d6de2-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-b307fb-coll-82f9e840f6d44ac784cba05ecafbc7ea/ # e.g. /infallible-naveen-... exciting-karthik-b7ea9d6de2/
+  scaleTargetRef:
+    name: exciting-karthik-b7ea9d6de2-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: exciting-karthik-b7ea9d6de2-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
